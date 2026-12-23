@@ -17,12 +17,14 @@ Use `--format=console` when you need to read the result yourself. It writes no f
 npx --yes hours-report --format=console --email=dev@example.com --date-from=2026-11-01T00:00 --date-until=2026-11-30T23:59
 ```
 
-To give the user a file, create the folder first, then use `csv` or `xlsx`:
+To give the user a file, use `csv` or `xlsx` with a **new, empty folder**:
 
 ```bash
-mkdir -p reports
-npx --yes hours-report --format=xlsx --output=reports
+mkdir hours-report-output
+npx --yes hours-report --format=xlsx --output=hours-report-output
 ```
+
+**Warning:** up to version 1.1.7, the `xlsx` format (the default) deletes everything in the `--output` folder before saving. Never point it at a folder that holds other files, such as `.`, a repo or the Desktop.
 
 The path of the file is printed at the end. These formats also try to open the folder in the system's file explorer.
 
