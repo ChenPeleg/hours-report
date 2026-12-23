@@ -3,6 +3,7 @@ import { platform } from "node:os";
 import { rename } from "node:fs/promises";
 import { exec } from "child_process";
 import fs, { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { execFilePromise } from "../../utils/execPromise.js";
 import { TestFrameWorkConsole } from "../../utils/consoleFormat.js";
 
 export const deleteFilesFromDir = async (directory = "temp") => {
@@ -55,18 +56,18 @@ export const runZipper = async (
   outDir = "out"
 ) => {
   if (platform() === "win32") {
-    const psCommand = `Compress-Archive -Path * -DestinationPath ${resolve(
-      outDir
-    )}/${fileName}.zip`;
+    const zipPath = `${resolve(outDir)}/${fileName}.zip`.replace(/'/g, "''");
+    const psCommand = `Compress-Archive -Path * -DestinationPath '${zipPath}'`;
     const res = await execPromise(psCommand, {
       cwd: tempDir,
       shell: "powershell.exe",
     });
   } else {
-    const psCommand = `cd ${resolve(tempDir)} && zip -r ${resolve(
-      outDir
-    )}/${fileName}.zip ./*`;
-    const res = await execPromise(psCommand);
+    const res = await execFilePromise(
+      "zip",
+      ["-r", `${resolve(outDir)}/${fileName}.zip`, "."],
+      { cwd: resolve(tempDir) }
+    );
     console.log(res);
   }
 

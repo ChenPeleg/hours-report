@@ -44,7 +44,7 @@ export const ArgsOptionDictionary = [
     alias: "fr",
     type: "string",
     helpText:
-      "output format : 'csv' | 'console' | 'all'. Also there is an experimental 'xlsx' format that is not stable yet. . Default: 'csv'",
+      "output format : 'csv' | 'console' | 'xlsx' | 'all' (console and csv). Default: 'xlsx'",
     configOption: "outputFormat",
   },
   {

@@ -16,7 +16,7 @@ when run without options it should be run inside a git repository:
 
 - The username will come from the `git config` data.
 - The git repo will be the first repo that the `git log` command will find.
-- The output will be in a csv format and the file will be saved in the temp folder.
+- The output will be in xlsx format and the file will be saved in the temp folder.
 -
 
 ## Options
@@ -30,7 +30,7 @@ These are the options, with which you can change the default behaviour:
     -mn,  --min-session                  how many minutes the first commit of a session should add to total. Default: 30
     -df,  --date-from                    Analyze data since certain date (git log format). default: always (with limit of 1000 rows)
     -du,  --date-until                   Analyze data until certain date (git log format). default: now
-    -fr,  --format                       output format : 'csv' | 'console' | 'xlsx'. Default: 'xlsx'
+    -fr,  --format                       output format : 'csv' | 'console' | 'xlsx' | 'all' (console and csv). Default: 'xlsx'
     -o,   --output                       output folder. Default: temp/hours-report
     -p,   --path                         Git repository to analyze. Default: . (current folder)
     -h,   --help                         prints help options
@@ -72,5 +72,5 @@ $ npx hours-report --date-from="2-2-23"
 To output the information only to the console, without generating a csv file, use:
 
 ```console
-$ npx hours-report --output=console"
+$ npx hours-report --format=console
 ```

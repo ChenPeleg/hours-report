@@ -54,22 +54,29 @@ const getArgumentFromArgs = (argument, nextArg, option) => {
 };
 
 /**
- * @param {string} argsAsString
+ * @param {string | string[]} commandLineArgs A string is split on spaces; pass
+ *   an array to keep spaces inside a value
  * @param {import("../types/reportConfigurations.js").CommandLineOption[]} ArgsOption
  */
-export const getConfigurationsFromArgs = (argsAsString, ArgsOption) => {
+export const getConfigurationsFromArgs = (commandLineArgs, ArgsOption) => {
   /**
    * @type {Partial<
    *   import("../types/reportConfigurations.js").ReportConfigurations
    * >}
    */
   let dataFromArgs = {};
-  logger.info("cmd args:", argsAsString.trim() || "no args");
-  if (!argsAsString.trim().length) {
+  const args = (
+    Array.isArray(commandLineArgs)
+      ? commandLineArgs
+      : commandLineArgs.split(" ")
+  )
+    .map((a) => a.trim())
+    .filter((a) => a);
+  logger.info("cmd args:", args.join(" ") || "no args");
+  if (!args.length) {
     return dataFromArgs;
   }
 
-  const args = argsAsString.split(" ").filter((a) => a);
   argsLoop: for (let i = 0; i < args.length; i += 1) {
     for (let option of ArgsOption) {
       const resArgument = getArgumentFromArgs(args[i], args[i + 1], option);

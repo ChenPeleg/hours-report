@@ -1,3 +1,4 @@
+import { mkdirSync } from "fs";
 import { resolve } from "path";
 import {
   copyFilesToTempDir,
@@ -17,6 +18,7 @@ export const main = async (data, config) => {
   const workbookObject = data || { name: "empty_workbook", sheets: [] };
   const xlsObject = createFileObjectFromSheets(workbookObject);
   await copyFilesToTempDir(xlsObject, resolve(tempDir));
-  await deleteFilesFromDir(outDir);
+  // The output folder belongs to the user, so never clear it
+  mkdirSync(resolve(outDir), { recursive: true });
   await runZipper(workbookObject.name, tempDir, outDir);
 };

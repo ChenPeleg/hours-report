@@ -12,10 +12,13 @@ import { logger } from "./utils/logger.js";
 
 export const main = async () => {
   try {
-    const { config, printHelp } = getConfiguration(process.argv);
+    const { config, printHelp, isInvalid } = getConfiguration(process.argv);
 
     if (printHelp) {
       printHelpText();
+      if (isInvalid) {
+        process.exitCode = 1;
+      }
       return;
     }
     const gitLogData = await gitLogGetLog(config);
@@ -31,6 +34,7 @@ export const main = async () => {
   } catch (err) {
     logger.error(err);
     console.error(err);
+    process.exitCode = 1;
     logToConsole(
       "For more information visit https://chenpeleg.github.io/hours-report/."
     );

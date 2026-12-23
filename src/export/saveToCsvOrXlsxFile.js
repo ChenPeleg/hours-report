@@ -19,9 +19,7 @@ export const saveToCsvOrXlsxFile = async (csvText, config, report) => {
     ? path.resolve("./", config.outputFolder)
     : path.resolve(tmpdir(), `./hours-report-${fileHash}/`);
   const reportLogsFolderPath = path.resolve(reportFolderPath, "logs");
-  if (!existsSync(reportFolderPath)) {
-    mkdirSync(reportFolderPath);
-  }
+  mkdirSync(reportFolderPath, { recursive: true });
   if (!existsSync(reportLogsFolderPath)) {
     mkdirSync(reportLogsFolderPath);
   }
@@ -35,7 +33,7 @@ export const saveToCsvOrXlsxFile = async (csvText, config, report) => {
       path.resolve(tmpdir(), `hours-report-temp-xls`),
       reportFolderPath
     );
-  } else if (config.outputFormat === "csv") {
+  } else {
     writeFileSync(reportFilePath, csvText);
   }
   if (config.debug) {
