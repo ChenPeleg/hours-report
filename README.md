@@ -134,6 +134,8 @@ npm run e2e
 ---
 
 ## Fixes
+**Version 1.1.8**  
+The `xlsx` export no longer deletes the files in the output folder. Also fixed `--format=all`, dates without a time, values with spaces and nested output folders. Failures now exit with code 1.  
 **Version 1.1.7**  
 Fixed Typos and Improved Documentation
 **Version 1.1.6**  

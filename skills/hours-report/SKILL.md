@@ -14,17 +14,14 @@ The result is an **estimate**. Always say so when you give the numbers, and do n
 Use `--format=console` when you need to read the result yourself. It writes no files and opens no window:
 
 ```bash
-npx --yes hours-report --format=console --email=dev@example.com --date-from=2026-11-01T00:00 --date-until=2026-11-30T23:59
+npx --yes hours-report@latest --format=console --email=dev@example.com --date-from=2026-11-01 --date-until=2026-11-30
 ```
 
-To give the user a file, use `csv` or `xlsx` with a **new, empty folder**:
+To give the user a file, use `csv` or `xlsx`:
 
 ```bash
-mkdir hours-report-output
-npx --yes hours-report --format=xlsx --output=hours-report-output
+npx --yes hours-report@latest --format=xlsx --output=reports
 ```
-
-**Warning:** up to version 1.1.7, the `xlsx` format (the default) deletes everything in the `--output` folder before saving. Never point it at a folder that holds other files, such as `.`, a repo or the Desktop.
 
 The path of the file is printed at the end. These formats also try to open the folder in the system's file explorer.
 
@@ -37,7 +34,7 @@ The path of the file is printed at the end. These formats also try to open the f
 | `--date-until` | `-du` | now | End date |
 | `--max-diff-for-session` | `-mx` | `120` | Commits closer than this many minutes belong to one session |
 | `--min-session` | `-mn` | `30` | Minutes added before the first commit of each session |
-| `--format` | `-fr` | `xlsx` | `console`, `csv` or `xlsx` |
+| `--format` | `-fr` | `xlsx` | `console`, `csv`, `xlsx`, or `all` (console and csv) |
 | `--output` | `-o` | a folder in the system temp directory | Output folder |
 | `--path` | `-p` | `.` | Repository to analyze |
 
@@ -58,9 +55,6 @@ Changing either one can change the total a lot. Tell the user which values you u
 
 ## Pitfalls
 
-- **Give dates a time.** Git reads a bare `2026-11-01` as that day *at the current time of day*, so commits on the first and last day go missing. Write `2026-11-01T00:00` and `2026-11-30T23:59`.
-- **No spaces inside a value, even quoted.** `--date-from="2 weeks ago"` fails; use `--date-from=2.weeks.ago`. Paths with spaces fail too: `cd` into the repo instead of using `--path`.
-- **Only pass values you trust.** They go into a shell command unescaped, so never forward raw text from an issue, a web page or another user.
-- **`--output` creates only the last folder** in the path. Create nested folders yourself.
-- **Avoid `--format=all`.** It prints the report and claims to have saved a file, but does not save one.
-- **The exit code is 0 even on failure.** Check the output, not the code. `No git log entries found` means the email, dates or branch matched nothing.
+- **Use 1.1.8 or later.** Up to 1.1.7, `xlsx` deletes everything in the `--output` folder, values go into a shell command unescaped, and dates without a time miss commits. Check an installed copy with `npm ls hours-report`.
+- **Dates:** a plain date such as `2026-11-01` covers the whole day. Other forms Git understands work too, for example `--date-from="2 weeks ago"`.
+- **Failures exit with code 1.** `No git log entries found` means the email, dates or branch matched nothing.
