@@ -67,6 +67,18 @@ For more information, see [the documentation](https://chenpeleg.github.io/hours-
 
 ---
 
+## AI agent skill
+
+This repo has an [agent skill](https://agentskills.io) that teaches coding agents how to use the package: [`skills/hours-report`](skills/hours-report/SKILL.md). Install it with the [GitHub CLI](https://cli.github.com) (v2.90.0 or later):
+
+```bash
+gh skill install ChenPeleg/hours-report hours-report
+```
+
+Or copy the folder into your project's `.claude/skills/` (Claude Code) or `.agents/skills/` directory.
+
+---
+
 ## Inspirations
 
 Inspired by:  
