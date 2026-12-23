@@ -1,12 +1,10 @@
-import os from "os";
+import { existsSync } from "fs";
 import path from "path";
-import { execPromise } from "../utils/execPromise.js";
-import { gitLogCommand } from "./gitLogbuildLogCommand.js";
+import { execFilePromise } from "../utils/execPromise.js";
+import { gitLogArgs } from "./gitLogbuildLogCommand.js";
 import { logger } from "../utils/logger.js";
 
 const processDir = process.cwd();
-
-const gitNameFromUrlCommand = `git config --get remote.origin.url`;
 
 /**
  * @param {import("../types/reportConfigurations.js").ReportConfigurations} config
@@ -17,31 +15,31 @@ export const gitLogGetLog = async (config) => {
   const dir = path.resolve(processDir, config.PathToRepo);
   logger.info(`gitLogGetLog: ${dir}`);
 
-  let lsCommand = `ls ${dir}/.git`;
-
-  if (os.platform() === "win32") {
-    lsCommand = `dir ${dir}\\.git`;
+  if (!existsSync(path.join(dir, ".git"))) {
+    throw `${dir} is not a valid Git directory.`;
   }
-  await execPromise(lsCommand).catch((err) => {
-    throw `${dir} is not a valid Git directory. ${err}`;
-  });
 
   if (!config.Email) {
-    const userEmail = await execPromise(`git config --get user.email`);
+    const userEmail = await execFilePromise("git", [
+      "config",
+      "--get",
+      "user.email",
+    ]);
     config.Email = userEmail;
     logger.info(`user email form git config: ${userEmail}`);
   }
-  const moreData = `--until=${
-    config.DateUntil || new Date().getFullYear() + 1
-  } ${config.DateFrom ? `--since=${config.DateFrom}` : ""}`;
-  const gitLog = await execPromise(
-    gitLogCommand(dir, config.Email, moreData)
+  const gitLog = await execFilePromise(
+    "git",
+    gitLogArgs(config.Email, config.DateFrom, config.DateUntil),
+    { cwd: dir }
   ).catch((err) => {
     throw `git log command failed ${err}`;
   });
 
-  const gitRepoNameRaw = await execPromise(
-    `cd ${dir} && ${gitNameFromUrlCommand}`
+  const gitRepoNameRaw = await execFilePromise(
+    "git",
+    ["config", "--get", "remote.origin.url"],
+    { cwd: dir }
   ).catch((err) => {
     throw `git Repo Name Raw command failed ${err}  `;
   });

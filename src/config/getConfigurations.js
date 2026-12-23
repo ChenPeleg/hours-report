@@ -8,15 +8,16 @@ import { logger } from "../utils/logger.js";
  * @returns {{
  *   config: import("../types/reportConfigurations.js").ReportConfigurations;
  *   printHelp: boolean;
+ *   isInvalid: boolean;
  * }}
  */
 export const getConfiguration = (commandLineArgs) => {
   let printHelp = false;
+  let isInvalid = false;
   const config = { ...defaultConfig };
   try {
-    const commandLineArgsAsString = commandLineArgs.slice(2).join(" ");
     const configsFromArgs = getConfigurationsFromArgs(
-      commandLineArgsAsString,
+      commandLineArgs.slice(2),
       ArgsOptionDictionary
     );
     for (let configProp of Object.keys(configsFromArgs)) {
@@ -31,8 +32,9 @@ export const getConfiguration = (commandLineArgs) => {
   } catch (err) {
     logger.error(err);
     printHelp = true;
+    isInvalid = true;
     console.error(err);
   }
   logger.info("getConfiguration", config.toString());
-  return { config, printHelp };
+  return { config, printHelp, isInvalid };
 };

@@ -20,6 +20,17 @@ describe("Get Arguments from list", () => {
     assert.equal(argumantResult.MaxDiffForSession, 200);
     assert.equal(argumantResult.MinuetsToAddToFirstCommit, 100);
   });
+  it("keeps spaces inside a value when given an array", () => {
+    const { config } = getConfiguration([
+      "node",
+      "index.js",
+      "--date-from=2 weeks ago",
+      "--path",
+      "my repo",
+    ]);
+    assert.equal(config.DateFrom, "2 weeks ago");
+    assert.equal(config.PathToRepo, "my repo");
+  });
   it("arguments throws an error if argument is missing", () => {
     const run = () =>
       getConfigurationsFromArgs(
@@ -41,6 +52,7 @@ describe("Get Arguments from list", () => {
   it("returns help=true if error ", () => {
     const res = getConfiguration([, , " -hfsdfsfdds "]);
     assert.equal(res.printHelp, true);
+    assert.equal(res.isInvalid, true);
   });
   it("returns help=true if help flag passed ", () => {
     const res = getConfiguration([, , " -h "]);
